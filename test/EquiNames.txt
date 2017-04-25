@@ -1,0 +1,4 @@
+c:\_STUDY\ECOLE_POLITECH\C_programming\FigureManager\test\equiout\Equi001.XML
+c:\_STUDY\ECOLE_POLITECH\C_programming\FigureManager\test\equiout\Equi002.XML
+c:\_STUDY\ECOLE_POLITECH\C_programming\FigureManager\test\equiout\subdir\Equi001.XML
+c:\_STUDY\ECOLE_POLITECH\C_programming\FigureManager\test\equiout\subdir\Equi002.XML

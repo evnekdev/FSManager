@@ -1,0 +1,31 @@
+FILE    0    13:37    05Dec16  C.R.C.T. - Ecole Polytechnique de MONTREAL
+last system
+'O' '12'
+'TK' 'ATM' 'J' 'NOVPT' 'CUT' ' ' 'WIN' 'NOTH' 'X' 'NOAQUA' 'NOEPH' 
+'O' '10'
+'CXHY' '' 'NOGIONTK' '' 'NODEMO' 'NOVIR' 'DILEX' '' 'NOG25' 'MINS2'
+'O' '7'
+'LIM' '0' '0' '0.000E+00' '0.000E+00' '0.000E+00' '0.000E+00' 
+'O' '10'
+ 'TRNUM' '0' 'NORECI' ' 1 1 1 1  0' 
+'F' 'WIN'
+
+'PD' 
+ 0 0 0
+PD  0 11 11
+V 1 0 0
+T  1 0 800 2000 50 200000  0
+P  1 2 1 2
+A  0
+C  1
+ 1 0 1
+N  1
+ 0 1
+D  2 1 1
+
+PDEND
+'DAT1' ' 0'
+
+'DAT2' ' 0'
+
+ENDF    0

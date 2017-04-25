@@ -1,0 +1,2 @@
+combinations of input arguments:
+-settings c:\FSManager\Settings.xml -filepath c:\FSManager\test Equi001.DAT Equi002.DAT -bat mybat.bat -macro EquiMacro.mac

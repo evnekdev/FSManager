@@ -1,0 +1,3 @@
+rem java -jar ..\dist\FSManager.jar -help equi
+rem java -jar ..\dist\FSManager.jar -settings c:\FSManager\Settings.xml -filepath c:\FSManager\test Equi001.DAT Equi002.DAT -equi:bat -equi:factsage ..\dist -equi:macro mymacro\macro -equi:outnames outnames
+java  -jar ..\dist\FSManager.jar -nogui -filepath c:\FSManager\test -list files.dat -figure:outpath figout -figure:bat -figure:macro macro\FigMacro.mac -figure:outnames fignames.dat -figure:rulefile RuleFile.xml

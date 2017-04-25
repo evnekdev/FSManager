@@ -1,0 +1,13 @@
+%Dir = c:\FSManager\test
+OPEN Equi001.DAT
+CALC
+%Dir = c:\FSManager\test
+SAVE Equi001.TAB
+
+%Dir = c:\FSManager\test
+OPEN Equi002.DAT
+CALC
+%Dir = c:\FSManager\test
+SAVE Equi002.TAB
+
+END

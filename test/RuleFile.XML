@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<SubstitutionSettings>
+  <substitution id="1" regexp="(EXP_|DOX6301_|DOX6302_)" replacement="OUT_"/>
+</SubstitutionSettings>

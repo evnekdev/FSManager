@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Settings>
+  <Engines>
+    <Equilib>c:\FactSage64</Equilib>
+    <PhaseDiagram>c:\FactSage64</PhaseDiagram>
+    <Figure>c:\FactSage64</Figure>
+  </Engines>
+  <ExcelOutput>Equilib.xls</ExcelOutput>
+</Settings>

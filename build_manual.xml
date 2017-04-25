@@ -1,0 +1,31 @@
+<project name="FSManager">
+    <property name="project-libs"  value="../Optimizer"/>
+    <property name="src-main.dir" value="src"/>
+    <property name="src-libs.dir" value="${project-libs}/src/calc"/>
+    <property name="build.dir" value="custombuild"/>
+    <property name="main-classes.dir" value="${build.dir}/main-classes"/>
+    <property name="libs-classes.dir" value="${build.dir}/libs-classes"/>
+    <property name="dist.dir" value="dist"/>
+    <property name="main-class" value="com.InputManager"/>
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+		<delete dir="${dist.dir}"/>
+    </target>
+    <target name="compile-main" depends="compile-libs">
+        <mkdir dir="${main-classes.dir}"/>
+        <javac srcdir="${src-main.dir}" destdir="${main-classes.dir}" classpath="${libs-classes.dir}"/>
+    </target>
+    <target name="compile-libs">
+        <mkdir dir="${libs-classes.dir}"/>
+        <javac srcdir="${src-libs.dir}" destdir="${libs-classes.dir}" includesfile="libfiles.txt" target="1.6" source="1.6"></javac>
+    </target>
+    <target name="jar" depends="compile-main">
+        <jar destfile="${dist.dir}/${ant.project.name}.jar" basedir="${main-classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main-class}"/>
+            </manifest>
+            <fileset dir="${libs-classes.dir}" includes="calc/*.class"/>
+        </jar>
+    </target>
+    <target name="clean-build" depends="clean,jar"></target>
+</project>

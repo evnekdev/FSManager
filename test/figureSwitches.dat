@@ -1,0 +1,23 @@
+-figure:factsage             Indicate the directory in which FactSage is installed. If used together with -settings switch, the FactSage path is going to be overwritten in the corresponding settings file                                                                                                                                                                                                                                                                                                                                      
+-figure:rulefile             Indicate the file containing substitution rules which define how the Figure files are going to be merged together. These files can be saved via GUI                                                                                                                                                                                                                                                                                                                                                                 
+-figure:macro                Define a file to which you want to write the macro file.                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+-figure:bat                  Define a name of *.bat file to re-run the created macro file. If no parameter is passed, the name of the file will coincide with that of the macro file. Use together with -macro switch to avoid overwriting of the default macro file upon later use of the program                                                                                                                                                                                                                                               
+-figure:outpath              Define the output path to save the calculated files; by default, the files are saved in the same directory as the input files                                                                                                                                                                                                                                                                                                                                                                                       
+-figure:outnames             Creates a text file with output names generated during the calculation. The names are written according to the instructions sent to a macro file, the program doesn't check if for any reason FactSage was unable to complete the calculation                                                                                                                                                                                                                                                                       
+
+
+Manager class                                               : class calc.FactSageManagerWithGUI                           
+Property file                                               : Settings.xml                                                
+Equilib path                                                : c:\FactSage64                                               
+Phase Diagram path                                          : c:\FactSage64                                               
+Figure path                                                 : c:\FactSage64                                               
+Equilib macro                                               : c:\FactSage64\FSManagerEquiRun.mac                          
+Phase Diagram macro                                         : c:\FactSage64\FSManagerPhaseRun.mac                         
+Figure macro                                                : c:\FactSage64\FSManagerFigureRun.mac                        
+List of Equilib files:
+[]
+List of Phase Diagram files:
+[]
+List of Figure files:
+
+

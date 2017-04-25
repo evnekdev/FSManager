@@ -1,0 +1,27 @@
+The purpose of this program is to facilicate calculation and macro processing of FactSage files (Equi*.DAT, Phas*.DAT, *.FIG). Use:
+-switch1 param1 -switch2 param2 ... file1 file2 ...
+-help                 Prints out the help message                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+-nogui                Use to perform calculations without a graphical interface                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+-list                 Indicate the file containing a list of file names to calculate                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+-filepath             Use to indicate the search path for the files to calculate. If several directories are to be used, they can be separated by semicolons                                                                                                                                                                                                                                                                                                                                                                              
+-settings             Indicate the settings file for FactSage Manager with FactSage directories and the output name for export to Excel (if applicable)                                                                                                                                                                                                                                                                                                                                                                                   
+-about                About this program                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+
+To get help on Equilib, Phase Diagram and Figure file operations, try one of the following:
+ -help equi, -help phase, -help figure
+
+Manager class                                               : class calc.FactSageManagerWithGUI                           
+Property file                                               : Settings.xml                                                
+Equilib path                                                : c:\FactSage64                                               
+Phase Diagram path                                          : c:\FactSage64                                               
+Figure path                                                 : c:\FactSage64                                               
+Equilib macro                                               : c:\FactSage64\FSManagerEquiRun.mac                          
+Phase Diagram macro                                         : c:\FactSage64\FSManagerPhaseRun.mac                         
+Figure macro                                                : c:\FactSage64\FSManagerFigureRun.mac                        
+List of Equilib files:
+[]
+List of Phase Diagram files:
+[]
+List of Figure files:
+
+

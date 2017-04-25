@@ -1,0 +1,74 @@
+FILE    0    16:05    05Dec16  C.R.C.T. - Ecole Polytechnique de MONTREAL
+last system
+'O' '12'
+'TC' 'ATM' 'J' 'NOVPT' 'CUT' '1e-75 1e-75' 'WIN' 'TH' 'X' 'NOAQUA' 'NOEPH' 
+'O' '10'
+'CXHY' '2' 'NOGIONTK' '2000' 'NODEMO' 'NOVIR' 'DILEX' '1e+7' 'NOG25' 'MINS2'
+'O' '7'
+'LIM' '250' '10000' '1.000E-35' '1.000E+08' '1.000E-08' '1.000E+35' 
+'O' '10'
+'NOTRNS' 'TRNUM' '0'  'NOPARA' '' ' 3   1  2  3' 'NORECI' ' 1 1 1 1 -1' 
+'R' 'NEW'
+ <A> Fe +  <1-A> Cu +  0.25 O2 =
+'I' '   '
+ (25,1,s1,#1) (25,1,g,#1) (25,1,g,#1)
+'F' 'WIN'
+ 'A' '0 1 0.01' 'T' '1000' 'P' '1' 'DH' ''
+'DAT1' ' 1'
+FT53 
+'DAT2' ' 0'
+
+'DAT3' '0'
+ 
+'GRID' 
+GRIDXLS  C:\FSManager\test\Equilib.xls
+GRIDOPS   1  0 A1 Sheet
+GRIDLHS   3 1 1 2 1 3 1
+GRIDRHS   3 1 1 2 1 3 1  1
+GRIDPROP SOURCE  0 IOPT  1
+'GRID' 'C'
+   901  1 O                             +
+   901  1 O2                            +
+   901  1 O3                            +
+   901  1 Fe                            +
+   901  1 FeO                           +
+   901  1 Cu                            +
+   901  1 Cu2                           +
+   901  1 CuO                           +
+   801  1 Fe                            +
+   801  1 FeO                           +
+   801  1 Fe3O4                         +
+   801  1 Cu                            +
+   801  1 Cu2O                          +
+   801  1 CuFeO2                        +
+   801  1 (CuO)(Fe2O3)                  +
+   801  1 (Cu2O)(Fe2O3)                 +
+   101  1 Fe                            +
+   102  1 Fe                            +
+   101  1 FeO                           +
+   101  1 Fe2O3                         +
+   102  1 Fe2O3                         +
+   103  1 Fe2O3                         +
+   101  1 Fe3O4                         +
+   102  1 Fe3O4                         +
+   103  1 Fe3O4                         +
+   104  1 Fe3O4                         +
+   101  1 Cu                            +
+   101  1 CuO                           +
+   101  1 Cu2O                          +
+   101  1 CuFeO2                        +
+   102  1 CuFeO2                        +
+   101  1 (CuO)(Fe2O3)                  +
+   102  1 (CuO)(Fe2O3)                  +
+   103  1 (CuO)(Fe2O3)                  +
+   101  1 (Cu2O)(Fe2O3)                 +
+   102  1 (Cu2O)(Fe2O3)                 +
+     1  0 GAS        TOTAL              +
+     1  0 GAS        ELEMENTS           +
+GRIDEND
+'SS' '36'
+   0    +      1  1 GAS
+   0    +      2  1 LIQUID
+   0    +      4  1 SOLID
+SSEND
+ENDF    0

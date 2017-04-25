@@ -1,0 +1,43 @@
+HIDE
+%Dir = c:\FSManager\test
+FIGURE DOX6301_Al-Ca-Mg-Na-Si-O_NaAlSiO4-Ca2MgSi2O7.FIG
+%Dir = c:\FSManager\test
+FIGURE DOX6302_Al-Ca-Mg-Na-Si-O_NaAlSiO4-Ca2MgSi2O7.FIG SUPERIMPOSE
+%Dir = c:\FSManager\test
+FIGURE EXP_Al-Ca-Mg-Na-Si-O_NaAlSiO4-Ca2MgSi2O7.FIG SUPERIMPOSE
+%Dir = c:\_STUDY\ECOLE_POLITECH\C_programming\FigureManager\test\figout
+SAVE OUT_Al-Ca-Mg-Na-Si-O_NaAlSiO4-Ca2MgSi2O7.FIG
+
+%Dir = c:\FSManager\test
+FIGURE EXP_Al-Ca-Mg-Na-Si-O_Ca2MgSi2O7-NaCaAlSi2O7.FIG
+%Dir = c:\_STUDY\ECOLE_POLITECH\C_programming\FigureManager\test\figout
+SAVE OUT_Al-Ca-Mg-Na-Si-O_Ca2MgSi2O7-NaCaAlSi2O7.FIG
+
+%Dir = c:\FSManager\test
+FIGURE DOX6301_Al-Ca-Mg-Na-Si-O_NaAlSiO4-CaMgSi2O6.FIG
+%Dir = c:\FSManager\test
+FIGURE DOX6302_Al-Ca-Mg-Na-Si-O_NaAlSiO4-CaMgSi2O6.FIG SUPERIMPOSE
+%Dir = c:\FSManager\test
+FIGURE EXP_Al-Ca-Mg-Na-Si-O_NaAlSiO4-CaMgSi2O6.FIG SUPERIMPOSE
+%Dir = c:\_STUDY\ECOLE_POLITECH\C_programming\FigureManager\test\figout
+SAVE OUT_Al-Ca-Mg-Na-Si-O_NaAlSiO4-CaMgSi2O6.FIG
+
+%Dir = c:\FSManager\test
+FIGURE DOX6301_Al-Ca-Mg-Na-Si-O_NaAlSi2O6-CaMgSi2O6.FIG
+%Dir = c:\FSManager\test
+FIGURE DOX6302_Al-Ca-Mg-Na-Si-O_NaAlSi2O6-CaMgSi2O6.FIG SUPERIMPOSE
+%Dir = c:\FSManager\test
+FIGURE EXP_Al-Ca-Mg-Na-Si-O_NaAlSi2O6-CaMgSi2O6.FIG SUPERIMPOSE
+%Dir = c:\_STUDY\ECOLE_POLITECH\C_programming\FigureManager\test\figout
+SAVE OUT_Al-Ca-Mg-Na-Si-O_NaAlSi2O6-CaMgSi2O6.FIG
+
+%Dir = c:\FSManager\test
+FIGURE DOX6301_Al-Ca-Mg-Na-Si-O_NaAlSi3O8-CaMgSi2O6.FIG
+%Dir = c:\FSManager\test
+FIGURE DOX6302_Al-Ca-Mg-Na-Si-O_NaAlSi3O8-CaMgSi2O6.FIG SUPERIMPOSE
+%Dir = c:\FSManager\test
+FIGURE EXP_Al-Ca-Mg-Na-Si-O_NaAlSi3O8-CaMgSi2O6.FIG SUPERIMPOSE
+%Dir = c:\_STUDY\ECOLE_POLITECH\C_programming\FigureManager\test\figout
+SAVE OUT_Al-Ca-Mg-Na-Si-O_NaAlSi3O8-CaMgSi2O6.FIG
+
+END

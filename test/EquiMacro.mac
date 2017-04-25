@@ -1,0 +1,25 @@
+%Dir = c:\FSManager\test\subdir
+OPEN Equi001.DAT
+CALC
+%Dir = c:\FSManager\test\subdir
+SAVE Equi001.XML
+
+%Dir = c:\FSManager\test
+OPEN Equi001.DAT
+CALC
+%Dir = c:\FSManager\test
+SAVE Equi001.XML
+
+%Dir = c:\FSManager\test\subdir
+OPEN Equi002.DAT
+CALC
+%Dir = c:\FSManager\test\subdir
+SAVE Equi002.XML
+
+%Dir = c:\FSManager\test
+OPEN Equi002.DAT
+CALC
+%Dir = c:\FSManager\test
+SAVE Equi002.XML
+
+END
