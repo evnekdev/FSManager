@@ -150,7 +150,7 @@ public class FactSageManager {
         if (null == file) {
             return;
         }
-        if (!file.isFile()) {
+        if (file.exists() && !file.isFile()) {
             System.err.println(file.toString() + " is not a file");
             return;
         }
