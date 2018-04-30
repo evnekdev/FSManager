@@ -7,7 +7,7 @@ package com.fig.gui;
 
 //import com.fig.FigureMerger;
 //import com.fig.Substitution;
-import calc.FigureFile;
+import macro.FigureFile;
 import com.fig.FigureMerger;
 import com.fig.RegularExpression;
 import com.fig.Substitution;

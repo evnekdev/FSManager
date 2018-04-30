@@ -1,6 +1,6 @@
 
-import calc.FactSageManager;
-import calc.FactSageManagerWithSettings;
+import macro.FactSageManager;
+import macro.FactSageManagerWithSettings;
 import java.io.File;
 
 /*

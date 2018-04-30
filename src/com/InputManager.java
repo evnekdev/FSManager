@@ -5,13 +5,13 @@
  */
 package com;
 
-import calc.FactSageManagerWithSettings;
-import calc.FactSageManagerWithGUI;
-import calc.Calculable;
-import calc.EquilibFile;
-import calc.EquilibOutputType;
-import calc.FigureFile;
-import calc.PhaseDiagramFile;
+import macro.FactSageManagerWithSettings;
+import macro.FactSageManagerWithGUI;
+import macro.Calculable;
+import macro.EquilibFile;
+import macro.EquilibOutputType;
+import macro.FigureFile;
+import macro.PhaseDiagramFile;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;

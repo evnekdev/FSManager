@@ -7,10 +7,10 @@ package com;
 
 import com.phase.PhaseDATFrame;
 import com.equi.EquiDATFrame;
-import calc.Calculable;
-import calc.EquilibFile;
-import calc.FigureFile;
-import calc.PhaseDiagramFile;
+import macro.Calculable;
+import macro.EquilibFile;
+import macro.FigureFile;
+import macro.PhaseDiagramFile;
 import com.fig.gui.MergeFrame;
 import java.util.ArrayList;
 import java.util.List;

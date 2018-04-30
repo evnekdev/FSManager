@@ -7,7 +7,7 @@ package com.fig;
 
 //import com.fig.MemberNode;
 //import com.fig.Substitution;
-import calc.FigureFile;
+import macro.FigureFile;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collection;

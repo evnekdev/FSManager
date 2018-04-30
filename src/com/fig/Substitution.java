@@ -5,7 +5,7 @@
  */
 package com.fig;
 
-import calc.FigureFile;
+import macro.FigureFile;
 import com.fig.RegularExpression;
 import java.io.File;
 import java.util.ArrayList;

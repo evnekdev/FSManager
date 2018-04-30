@@ -5,7 +5,7 @@
  */
 package com;
 
-import calc.EquilibOutputType;
+import macro.EquilibOutputType;
 import java.io.File;
 
 /**

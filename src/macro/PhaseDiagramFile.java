@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package calc;
+package macro;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -256,5 +256,39 @@ public class PhaseDiagramFile extends FactSageFile implements Calculable {
         }
 
         return true;
+    }
+
+    /**
+     * @param isactive if set to false, the file will be switched off from a
+     * macro
+     */
+    @Override
+    public void setActive(boolean isactive) {
+        this.isactive = isactive;
+    }
+
+    /**
+     * @return true if file is activated (i.e. will be included in a macro if
+     * valid)
+     * @see macro.Calculable
+     */
+    @Override
+    public boolean isActive() {
+        return this.isactive;
+    }
+    
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final PhaseDiagramFile other = (PhaseDiagramFile) obj;
+        return (this.isActive() == other.isActive()) && super.equals(other);
     }
 }

@@ -5,8 +5,8 @@
  */
 package com.fig.gui;
 
-import calc.FactSageManager;
-import calc.FigureFile;
+import macro.FactSageManager;
+import macro.FigureFile;
 import com.GraphicsScaler;
 import com.fig.FigureMerger;
 //import com.fig.gui.HelpFrame;

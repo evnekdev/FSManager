@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package calc;
+package macro;
 
 import java.io.File;
 import java.net.URI;
@@ -15,33 +15,34 @@ import java.util.List;
  * @author evnek
  */
 public class FigureFile extends FactSageFile implements Calculable {
-    
+
     private final List<FigureFile> childs = new ArrayList<FigureFile>();
     private FigureFile parent;
     private File outputFile;
     private File outputDir;
-    
+    private boolean isactive = true;
+
     public FigureFile(String pathname) {
         super(pathname);
 //        this.outputFile = this;
     }
-    
+
     public FigureFile(String parent, String child) {
         super(parent, child);
 //        this.outputFile = this;
     }
-    
+
     public FigureFile(URI uri) {
         super(uri);
 //        this.outputFile = this;
     }
-    
+
     public void setOutputFile(File file) {
         if (null != file) {
             this.outputFile = file;
         }
     }
-    
+
     public void addChild(FigureFile child) {
         if (null != this.parent) {
             parent.addChild(child);
@@ -59,16 +60,16 @@ public class FigureFile extends FactSageFile implements Calculable {
             child.parent.removeChild(child);
         }
         child.parent = this;
-        
+
     }
-    
+
     public void addChildAll(List<FigureFile> childs) {
         int size = childs.size();
         for (int i = 0; i < size; i++) {
             this.addChild(childs.get(i));
         }
     }
-    
+
     public void removeChild(FigureFile child) {
         if (null == child || child == this) {
             return;
@@ -76,20 +77,20 @@ public class FigureFile extends FactSageFile implements Calculable {
         if (this.childs.remove(child)) {
             child.parent = null;
         }
-        
+
     }
-    
+
     public void removeChildAll(List<FigureFile> childs) {
         int size = childs.size();
         for (int i = size - 1; i >= 0; i--) {
             this.removeChild(childs.get(i));
         }
     }
-    
+
     public void clearChilds() {
         removeChildAll(this.childs);
     }
-    
+
     public boolean containsAsChild(FigureFile file) {
         int size = this.childs.size();
         for (int i = 0; i < size; i++) {
@@ -99,7 +100,7 @@ public class FigureFile extends FactSageFile implements Calculable {
         }
         return false;
     }
-    
+
     public List<FigureFile> getChilds() {
         return this.childs;
     }
@@ -108,14 +109,14 @@ public class FigureFile extends FactSageFile implements Calculable {
     public boolean isLeading() {
         return this.parent == null;
     }
-    
+
     @Override
     public boolean isValid() {
         String extension = this.getExtension();
         return this.exists()
                 && ("FIG".equals(extension) || "fig".equals(extension) || "Fig".equals(extension));
     }
-    
+
     public static boolean isValidName(String name) {
         return name.endsWith(".FIG") || name.endsWith(".fig") || name.endsWith(".Fig");
     }
@@ -135,10 +136,12 @@ public class FigureFile extends FactSageFile implements Calculable {
             this.parent.setOutputDir(file);
         }
     }
+
     @Override
-    public File getOutputDir(){
-    return this.outputDir;
+    public File getOutputDir() {
+        return this.outputDir;
     }
+
     @Override
     public File getOutputFile() {
 //        StringBuilder string = new StringBuilder();
@@ -165,7 +168,7 @@ public class FigureFile extends FactSageFile implements Calculable {
             return this.parent.getOutputFile();
         }
     }
-    
+
     @Override
     public String getMacroContent() {
         if (!(this.isActive() && this.isValid())) {
@@ -175,7 +178,7 @@ public class FigureFile extends FactSageFile implements Calculable {
         string.append("%Dir = ");
         // changed from the previous
 //        string.append(this.getParent());
-string.append(this.getAbsoluteFile().getParent());
+        string.append(this.getAbsoluteFile().getParent());
         string.append("\r\n");
         string.append("FIGURE ");
         string.append(this.getName());
@@ -222,4 +225,22 @@ string.append(this.getAbsoluteFile().getParent());
 //        string.append("\r\n");
 //        return string.toString();
 //    }
+    /**
+     * @param isactive if set to false, the file will be switched off from a
+     * macro
+     */
+    @Override
+    public void setActive(boolean isactive) {
+        this.isactive = isactive;
+    }
+
+    /**
+     * @return true if file is activated (i.e. will be included in a macro if
+     * valid)
+     * @see macro.Calculable
+     */
+    @Override
+    public boolean isActive() {
+        return this.isactive;
+    }
 }

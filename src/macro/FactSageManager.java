@@ -3,13 +3,13 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package calc;
+package macro;
 
-import calc.Calculable;
-import calc.EquilibFile;
-import calc.EquilibOutputType;
-import calc.FigureFile;
-import calc.PhaseDiagramFile;
+import macro.Calculable;
+import macro.EquilibFile;
+import macro.EquilibOutputType;
+import macro.FigureFile;
+import macro.PhaseDiagramFile;
 import com.fig.FigureMerger;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -21,7 +21,7 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- *
+ * @deprecated use MacroManager instead
  * @author evnek
  */
 public class FactSageManager {
@@ -117,14 +117,14 @@ public class FactSageManager {
             this.merger.readSettings(this.listSubsFiles.get(i));
         }
     }
-
+// Figure
     public void setChooseDir(File file) {
         this.chooseDir = file;
         if (null != merger) {
             merger.setChooseDir(file);
         }
     }
-
+// Figure
     public File getChooseDir() {
         return this.chooseDir;
     }
@@ -135,17 +135,17 @@ public class FactSageManager {
             this.merger.readSettings(file);
         }
     }
-
+// Equilib
     public EquilibOutputType getEquiOutputType() {
         return equiOutputType;
     }
-
+// Equilib
     public void setEquiOutputType(EquilibOutputType equiOutputType) {
         if (null != equiOutputType) {
             this.equiOutputType = equiOutputType;
         }
     }
-
+// Equilib
     public void setExcelOutputFile(File file) {
         if (null == file) {
             return;
@@ -156,7 +156,7 @@ public class FactSageManager {
         }
         this.excelOutputFile = file;
     }
-
+// common +
     private boolean checkFactSagePath(File file) {
         // an absolute directory is required in order to assure it does not depend on the starting directory of the program
         boolean result = (null != file) && (file.isDirectory()) && file.exists() && file.isAbsolute() && new File(file, FactSageManager.FACTSAGE_EXE).exists();
@@ -165,51 +165,51 @@ public class FactSageManager {
         }
         return result;
     }
-
+// Equilib-> common +
     public void setEquiFactSagePath(File file) {
         this.equiFactSagePath = (checkFactSagePath(file)) ? file : this.equiFactSagePath;
     }
-
+// Phase -> common +
     public void setPhaseFactSagePath(File file) {
         this.phaseFactSagePath = (checkFactSagePath(file)) ? file : this.phaseFactSagePath;
     }
-
+// Figure -> common +
     public void setFigureFactSagePath(File file) {
         this.figureFactSagePath = (checkFactSagePath(file)) ? file : this.figureFactSagePath;
     }
-
+// Equilib
     public File getExcelOutputFile() {
         return this.excelOutputFile;
     }
-
+// Equilib -> common +
     public File getEquiFactSagePath() {
         return this.equiFactSagePath;
     }
-
+// Phase -> common +
     public File getPhaseFactSagePath() {
 //        System.out.println(this.phaseFactSagePath);
         return this.phaseFactSagePath;
     }
-
+// Figure -> common +
     public File getFigureFactSagePath() {
         return this.figureFactSagePath;
     }
-
+// Equilib -> common +
     public File getEquiMacroFile() {
 //        return new File(this.getEquiFactSagePath().getAbsolutePath() + '\\' + FactSageManager.DEFAULT_MACRO_EQUI_NAME);
         return (null == this.equiMacroFile) ? new File(this.getEquiFactSagePath() + "\\" + FactSageManager.DEFAULT_MACRO_EQUI_NAME) : this.equiMacroFile.getAbsoluteFile();
     }
-
+// Phase -> common +
     public File getPhaseMacroFile() {
 //        return new File(this.getPhaseFactSagePath().getAbsolutePath() + '\\' + FactSageManager.DEFAULT_MACRO_PHASE_NAME);
         return (null == this.phaseMacroFile) ? new File(this.getPhaseFactSagePath() + "\\" + FactSageManager.DEFAULT_MACRO_PHASE_NAME) : this.phaseMacroFile.getAbsoluteFile();
     }
-
+// Figure -> common +
     public File getFigureMacroFile() {
 //        return new File(this.getFigureFactSagePath().getAbsolutePath() + '\\' + FactSageManager.DEFAULT_MACRO_FIGURE_NAME);
         return (null == this.figureMacroFile) ? new File(this.getFigureFactSagePath() + "\\" + FactSageManager.DEFAULT_MACRO_FIGURE_NAME) : this.figureMacroFile.getAbsoluteFile();
     }
-
+// common +
     private File correctFileExtension(File file, String extension) {
         if (null == file || file.isDirectory()) {
             return null;
@@ -221,148 +221,148 @@ public class FactSageManager {
         File newFile = new File(file.getParentFile(), (name.substring(0, index) + "." + extension));
         return newFile;
     }
-
+// Equilib -> common +
     public void setEquiMacroFile(File file) {
         this.equiMacroFile = (null != correctFileExtension(file, MACRO_EXTENSION)) ? correctFileExtension(file, MACRO_EXTENSION) : this.equiMacroFile;
     }
-
+// Phase -> common +
     public void setPhaseMacroFile(File file) {
         this.phaseMacroFile = (null != correctFileExtension(file, MACRO_EXTENSION)) ? correctFileExtension(file, MACRO_EXTENSION) : this.phaseMacroFile;
     }
-
+// Figure -> common +
     public void setFigureMacroFile(File file) {
         this.figureMacroFile = (null != correctFileExtension(file, MACRO_EXTENSION)) ? correctFileExtension(file, MACRO_EXTENSION) : this.figureMacroFile;
     }
-
+// Equi -> common +
     public void setUseEquiBatch(boolean useEquiBatch) {
         this.useEquiBatch = useEquiBatch;
     }
-
+// Phase -> common +
     public void setUsePhaseBatch(boolean usePhaseBatch) {
         this.usePhaseBatch = usePhaseBatch;
     }
-
+// Figure -> common +
     public void setUseFigureBatch(boolean useFigureBatch) {
         this.useFigureBatch = useFigureBatch;
     }
-
+// Equilib -> common +
     public boolean isUseEquiBatch() {
         return this.useEquiBatch;
     }
-
+// Phase -> common +
     public boolean isUsePhaseBatch() {
         return this.usePhaseBatch;
     }
-
+// Figure -> common +
     public boolean isUseFigureBatch() {
         return this.useFigureBatch;
     }
-
+// Equilib -> common +
     public void setEquiBatch(File file) {
         this.equiBatchFile = (null != correctFileExtension(file, BATCH_EXTENSION)) ? correctFileExtension(file, BATCH_EXTENSION) : this.equiBatchFile;
     }
-
+// Phase -> common +
     public void setPhaseBatch(File file) {
         this.phaseBatchFile = (null != correctFileExtension(file, BATCH_EXTENSION)) ? correctFileExtension(file, BATCH_EXTENSION) : this.phaseBatchFile;
     }
-
+// Figure -> common +
     public void setFigureBatch(File file) {
         this.figureBatchFile = (null != correctFileExtension(file, BATCH_EXTENSION)) ? correctFileExtension(file, BATCH_EXTENSION) : this.figureBatchFile;
     }
-
+// Equilib -> common +
     public File getEquiBatch() {
         File file = (null != this.equiBatchFile) ? this.equiBatchFile.getAbsoluteFile() : correctFileExtension(this.getEquiMacroFile(), BATCH_EXTENSION);
         return file.getAbsoluteFile();
     }
-
+// Phase -> common +
     public File getPhaseBatch() {
         File file = (null != this.phaseBatchFile) ? this.phaseBatchFile.getAbsoluteFile() : correctFileExtension(this.getPhaseMacroFile(), BATCH_EXTENSION);
         return file.getAbsoluteFile();
     }
-
+// Figure -> common +
     public File getFigureBatch() {
         File file = (null != this.figureBatchFile) ? this.figureBatchFile.getAbsoluteFile() : correctFileExtension(this.getFigureMacroFile(), BATCH_EXTENSION);
         return file.getAbsoluteFile();
     }
-
+// Equilib -> common +
     public boolean isLogEquiNames() {
         return logEquiNames;
     }
-
+// Equilib -> common +
     public void setLogEquiNames(boolean logEquiNames) {
         this.logEquiNames = logEquiNames;
     }
-
+// Phase -> common +
     public boolean isLogPhaseNames() {
         return logPhaseNames;
     }
-
+// Phase -> common +
     public void setLogPhaseNames(boolean logPhaseNames) {
         this.logPhaseNames = logPhaseNames;
     }
-
+// Figure -> common +
     public boolean isLogFigureNames() {
         return logFigureNames;
     }
-
+// Figure -> common +
     public void setLogFigureNames(boolean logFigureNames) {
         this.logFigureNames = logFigureNames;
     }
-
+// Equilib -> common +
     public File getEquiOutputDir() {
         return equiOutputDir;
     }
-
+// Equilib -> common +
     public void setEquiOutputDir(File equiOutputDir) {
         this.equiOutputDir = equiOutputDir;
         for (int i = 0; i < this.listEqui.size(); i++) {
             this.listEqui.get(i).setOutputDir(equiOutputDir);
         }
     }
-
+// Phase -> common +
     public File getPhaseOutputDir() {
         return phaseOutputDir;
     }
-
+// Phase -> common +
     public void setPhaseOutputDir(File phaseOutputDir) {
         this.phaseOutputDir = phaseOutputDir;
         for (int i = 0; i < this.listPhase.size(); i++) {
             this.listPhase.get(i).setOutputDir(phaseOutputDir);
         }
     }
-
+// Figure -> common +
     public File getFigureOutputDir() {
         return figureOutputDir;
     }
-
+// Figure -> common +
     public void setFigureOutputDir(File figureOutputDir) {
         this.figureOutputDir = figureOutputDir;
         if (null != merger) {
             merger.setOutputDir(figureOutputDir);
         }
     }
-
+// Equilib -> common +
     public File getEquiLogFile() {
         return (equiLogFile == null) ? new File(FactSageManager.DEFAULT_EQUI_LOG) : equiLogFile;
     }
-
+// Equilib -> common +
     public void setEquiLogFile(File equiLogFile) {
 //        System.out.println(equiLogFile.getAbsolutePath() + " is a dir " + equiLogFile.isDirectory());
         this.equiLogFile = (null == equiLogFile || !equiLogFile.isDirectory()) ? equiLogFile : new File(equiLogFile, FactSageManager.DEFAULT_EQUI_LOG);
     }
-
+// Phase -> common +
     public File getPhaseLogFile() {
         return (phaseLogFile == null) ? new File(FactSageManager.DEFAULT_PHASE_LOG) : phaseLogFile;
     }
-
+// Phase -> common +
     public void setPhaseLogFile(File phaseLogFile) {
         this.phaseLogFile = (null == phaseLogFile || !phaseLogFile.isDirectory()) ? phaseLogFile : new File(phaseLogFile, FactSageManager.DEFAULT_PHASE_LOG);
     }
-
+// Figure -> common +
     public File getFigureLogFile() {
         return (figureLogFile == null) ? new File(FactSageManager.DEFAULT_FIGURE_LOG) : figureLogFile;
     }
-
+// Figure -> common +
     public void setFigureLogFile(File figureLogFile) {
         this.figureLogFile = (null == figureLogFile || !figureLogFile.isDirectory()) ? figureLogFile : new File(figureLogFile, FactSageManager.DEFAULT_FIGURE_LOG);
     }
@@ -370,69 +370,70 @@ public class FactSageManager {
 //    public void performCalculation(Calculable[] files) {
 //        this.performCalculation(files, this.getEquiMacroFile(), this.getPhaseMacroFile(), this.getFigureMacroFile());
 //    }
+    // common +
     public boolean isHideMacro() {
         return hideMacro;
     }
-
+// common +
     public void setHideMacro(boolean state) {
         hideMacro = state;
     }
-
+// common +
     public boolean isHideWindow() {
         return hideWindow;
     }
-
+// common +
     public void setHideWindow(boolean state) {
         hideWindow = state;
     }
-
+// common +
     public boolean isCreateMissingDirectory() {
         return createMissingDirectory;
     }
-
+// common +
     public void setCreateMissingDirectories(boolean createMissingDirectory) {
         this.createMissingDirectory = createMissingDirectory;
     }
-
+// Phase
     public boolean isSaveInside() {
         return this.saveinside;
     }
-
+// Phase
     public void setSaveInside(boolean saveinside) {
         this.saveinside = saveinside;
     }
-
+// Phase
     public boolean isKeepCopies() {
         return this.keepcopies;
     }
-
+// Phase
     public void setKeepCopies(boolean keepcopies) {
         this.keepcopies = keepcopies;
     }
-
+// common +
     public void setWaitForExternalProcess(boolean wait) {
         this.waitForExternalProcess = wait;
     }
-
+// common +
     public boolean isWaitForExternalProcess() {
         return this.waitForExternalProcess;
     }
-
+// Equilib -> common +
     // to be overriden in derived classes if some action must happen (load GUI, for example)
     protected void actionEquilib() {
     }
-
+// Equilib -> common +
     // to be overriden in derived classes if some action must happen (load GUI, for example)
     protected void actionPhaseDiagram() {
     }
-
+// Figure -> common +
     // to be overriden in derived classes if some action must happen (load GUI, for example)
     protected void actionFigure() {
         // here, it launches FigureMerger
 //        System.out.println("FactSageManager.actionFigure()");
 //        configureFigureMerger();
     }
-
+// common +
     public void addFiles(List<Calculable> files) {
         if (null == files) {
             return;
@@ -442,24 +443,28 @@ public class FactSageManager {
             this.addFile(iterator.next());
         }
     }
-
+// common +
     public void addFile(Calculable file) {
         if (file instanceof EquilibFile) {
             if (this.listEqui.isEmpty()) {
                 // triggered only once
                 this.actionEquilib();
             }
-            file.setOutputDir(this.getEquiOutputDir());
+            
+            if (!this.listEqui.contains(file)){
+                file.setOutputDir(this.getEquiOutputDir());
             this.listEqui.add((EquilibFile) file);
+            }
 
         }
         if (file instanceof PhaseDiagramFile) {
             if (this.listPhase.isEmpty()) {
                 this.actionPhaseDiagram();
             }
+            if (!this.listPhase.contains(file)){
             file.setOutputDir(this.getPhaseOutputDir());
             this.listPhase.add((PhaseDiagramFile) file);
-
+            }
         }
         if (file instanceof FigureFile) {
             if (this.merger == null) {
@@ -473,7 +478,7 @@ public class FactSageManager {
         }
         // otherwise, do nothing
     }
-
+// common +
     public void removeFile(Calculable file) {
         this.listEqui.remove(file);
         this.listPhase.remove(file);
@@ -482,7 +487,7 @@ public class FactSageManager {
             this.merger.removeFile((FigureFile) file);
         }
     }
-
+// common +
     public void removeFiles(List<Calculable> files) {
         if (null == files) {
             return;
@@ -492,7 +497,7 @@ public class FactSageManager {
             this.removeFile(iterator.next());
         }
     }
-
+// common +
     public void removeFilesAll() {
         this.listEqui.clear();
         this.listPhase.clear();
@@ -501,7 +506,7 @@ public class FactSageManager {
         }
 //        this.listFigure.clear();
     }
-
+// Equilib -> common +
     public void performEquilibCalculation() {
         if (this.listEqui.isEmpty()) {
             return;
@@ -542,6 +547,7 @@ public class FactSageManager {
 //    public void performPhaseDiagramCalculation() {
 //        performPhaseDiagramCalculation(false);
 //    }
+    // Phase -> common +
     public void performPhaseDiagramCalculation() {
         if (this.listPhase.isEmpty()) {
             return;
@@ -575,7 +581,7 @@ public class FactSageManager {
             exc.printStackTrace(System.err);
         }
     }
-
+// Figure -> common +
     public void performFigureCalculation() {
         if (null == this.merger) {
             return;
@@ -612,11 +618,11 @@ public class FactSageManager {
         }
 
     }
-
+// common +
     private void writeLog(List<Calculable> files, File logFile) {
         writeLog(files, logFile, false);
     }
-
+// common +
     private void writeLog(List<Calculable> files, File logFile, boolean checkExistence) {
         try {
 //            System.out.println("log file: " + logFile);
@@ -640,69 +646,11 @@ public class FactSageManager {
             exc.printStackTrace();
         }
     }
-//    public void performCalculation(Calculable[] files, File macroFileEqui, File macroFilePhase, File macroFileFigure) {
-//        List<Calculable> listEqui = new ArrayList<Calculable>();
-//        List<Calculable> listPhase = new ArrayList<Calculable>();
-//        List<Calculable> listFigure = new ArrayList<Calculable>();
-//        for (int i = 0; i < files.length; i++) {
-//            if (files[i] instanceof EquilibFile) {
-//                listEqui.add(files[i]);
-//            }
-//            if (files[i] instanceof PhaseDiagramFile) {
-//                listPhase.add(files[i]);
-//            }
-//            if (files[i] instanceof FigureFile) {
-//                listFigure.add(files[i]);
-//            }
-//        }
-//        
-//        if (!listFigure.isEmpty()) {
-//            try {
-//                PrintStream streamFigure = new PrintStream(macroFileFigure);
-////                Iterator<Calculable> iterator = listFigure.iterator();
-////                while (iterator.hasNext()) {
-////                    
-////                }
-//                this.setHideWindow(true);
-//                writeMacro(listFigure, streamFigure, true, false);
-//                runFigureMacroFile();
-//            } catch (Exception exc) {
-//                exc.printStackTrace(System.err);
-//            }
-//        }
-//        
-//        if (!listEqui.isEmpty()) {
-//            try {
-//                PrintStream streamEqui = new PrintStream(macroFileEqui);
-//                Iterator<Calculable> iterator = listEqui.iterator();
-//                EquilibFile current;
-//                while (iterator.hasNext()) {
-//                    current = (EquilibFile) iterator.next();
-//                    current.setExcelOutputFile(this.getExcelOutputFile());
-//                    current.setOutputType(this.getEquiOutputType());
-////                    ((EquilibFile) iterator.next()).setExcelOutputFile(this.getExcelOutputFile());
-//                }
-//                writeMacro(listEqui, streamEqui, false, false);
-//                runEquiMacroFile();
-//            } catch (Exception exc) {
-//                exc.printStackTrace(System.err);
-//            }
-//        }
-//        if (!listPhase.isEmpty()) {
-//            try {
-//                PrintStream streamPhase = new PrintStream(macroFilePhase);
-//                writeMacro(listPhase, streamPhase, false, false);
-//                runPhaseMacroFile();
-//            } catch (Exception exc) {
-//                exc.printStackTrace(System.err);
-//            }
-//        }
-//    }
-
+// common +
     private void writeMacro(List<Calculable> files, PrintStream outStream) {
         writeMacro(files, outStream, this.isHideWindow(), this.isHideMacro());
     }
-
+// common +
     private void writeMacro(List<Calculable> files, PrintStream outStream, boolean hideWindow, boolean hideMacro) {
 //        System.out.println("Hide window " + hideWindow);
 //        System.out.println("Hide macro " + hideMacro);
@@ -733,7 +681,7 @@ public class FactSageManager {
         outStream.close();
     }
 // C:\FactSage\EquiSage.exe /PHASEDIAGRAM /MACRO c:\_STUDY\ECOLE_POLITECH\Evgenii\Calculation\_OPT_NAS\NAS_Sections.mac
-
+// Figure -> common +
     private void runFigureMacroFile() {
         StringBuilder command = new StringBuilder();
 //        command.append("cmd.exe /c ");
@@ -752,7 +700,7 @@ public class FactSageManager {
         }
         runProcess(command.toString());
     }
-
+// Phase -> common +
     private void runPhaseMacroFile() {
         StringBuilder command = new StringBuilder();
 //        command.append("cmd.exe /c ");
@@ -771,7 +719,7 @@ public class FactSageManager {
         }
         runProcess(command.toString());
     }
-
+// Equilib -> common +
     private void runEquiMacroFile() {
         StringBuilder command = new StringBuilder();
 //        command.append("cmd.exe /c ");
@@ -790,7 +738,7 @@ public class FactSageManager {
         }
         runProcess(command.toString());
     }
-
+// common +
     private void runProcess(String command) {
         System.out.println(command);
         try {
@@ -805,7 +753,7 @@ public class FactSageManager {
             exc.printStackTrace(System.err);
         }
     }
-
+// common +
     private void writeBatch(File file, String command) {
         try {
             PrintStream stream = new PrintStream(file);
@@ -816,7 +764,7 @@ public class FactSageManager {
             exc.printStackTrace();
         }
     }
-
+// Phase
     public void extractFigureFiles() {
         if (this.listPhase.isEmpty()) {
             return;
@@ -834,7 +782,7 @@ public class FactSageManager {
             writeLog(listPhase, this.getPhaseLogFile(), true);
         }
     }
-
+// Phase
     public void importFigureFiles() {
         if (this.listPhase.isEmpty()) {
             return;
@@ -852,7 +800,7 @@ public class FactSageManager {
             thread.start();
         }
     }
-
+// Phase
     public void deleteFigures() {
         for (int i = 0; i < this.listPhase.size(); i++) {
             if (this.listPhase.get(i).getOutputFile().delete()) {
@@ -860,7 +808,7 @@ public class FactSageManager {
             }
         }
     }
-
+// Phase
     public boolean existFigures() {
         for (int i = 0; i < this.listPhase.size(); i++) {
             if (this.listPhase.get(i).getOutputFile().exists()) {
@@ -869,7 +817,7 @@ public class FactSageManager {
         }
         return false;
     }
-
+// Phase
     class FigurePlacer implements Runnable {
 
         private final List<PhaseDiagramFile> files;

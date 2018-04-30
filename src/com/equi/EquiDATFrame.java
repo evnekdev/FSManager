@@ -5,9 +5,9 @@
  */
 package com.equi;
 
-import calc.EquilibFile;
-import calc.EquilibOutputType;
-import calc.FactSageManager;
+import macro.EquilibFile;
+import macro.EquilibOutputType;
+import macro.FactSageManager;
 import com.GraphicsScaler;
 import java.awt.BorderLayout;
 import java.awt.Dimension;

@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package calc;
+package macro;
 
 import com.equi.EquiDATFrame;
 import com.fig.gui.FigureMergerWithGUI;

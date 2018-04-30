@@ -5,10 +5,10 @@
  */
 package com.phase;
 
-import calc.Calculable;
-import calc.FactSageManager;
-import calc.PhaseDiagramFile;
-import calc.FactSageManagerWithSettings;
+import macro.Calculable;
+import macro.FactSageManager;
+import macro.PhaseDiagramFile;
+import macro.FactSageManagerWithSettings;
 import com.GraphicsScaler;
 import java.awt.BorderLayout;
 import java.awt.Dimension;

@@ -9,7 +9,7 @@ import com.fig.MemberList;
 import com.fig.MemberNode;
 import com.fig.RegularExpression;
 import com.fig.Substitution;
-import calc.FigureFile;
+import macro.FigureFile;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;

@@ -3,18 +3,20 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package calc;
+package macro;
 
 import java.io.File;
 import java.net.URI;
 
 /**
+ * <p>The class overrides some of the standard methods of java.io.File in order to better suit the needs of the package.
+ * For example, if the full path of a file has not been set and the search directory was defined, the absolute 
+ * path of the file will lie in this search directory, rather than be defined by the position of the library</p>
  *
  * @author evnek
  */
 public abstract class FactSageFile extends File {
 
-    private boolean isactive = true;
     private File searchDir = null;
 
     protected FactSageFile(String pathname) {
@@ -28,14 +30,18 @@ public abstract class FactSageFile extends File {
     protected FactSageFile(URI uri) {
         super(uri);
     }
-
+    /** @param searchDir is the directory which will be appended if the FactSageFile is not absolute.
+     * Overrides the default mechanism of {@link java.io.File} which appends the directory in which the code resides*/
     public void setSearchDir(File searchDir) {
         this.searchDir = searchDir;
     }
-
+    /** @return the search directory, if set (can be null) */
     public File getSearchDir() {
         return this.searchDir;
     }
+    /** Overriden method from {@link java.io.File}
+     * @return the absolute path which includes the search directory (if it was set) and
+     * if the object does not represent an absolute file itself */
 // here and further some of the methods of java.io.File were overriden in order to preserve catalog structure of calculated files
     @Override
     public String getAbsolutePath() {
@@ -53,7 +59,9 @@ public abstract class FactSageFile extends File {
 //            return new File(this.searchDir, this.getPath()).getAbsolutePath();
 //        }
     }
-
+    /** Overriden method from the superclass
+     * @return true if a file with the modified absolute path exists
+     */
     @Override
     public boolean exists() {
         if (!this.isAbsolute() && null != this.searchDir) {
@@ -62,7 +70,10 @@ public abstract class FactSageFile extends File {
             return super.exists();
         }
     }
-
+    
+    /** Overriden method from the superclass
+     * @return the parent directory in which the file resides
+     */
     @Override
     public String getParent() {
         if (!this.isAbsolute() && null != this.searchDir) {
@@ -71,7 +82,10 @@ public abstract class FactSageFile extends File {
             return super.getParent();
         }
     }
-
+    /** Overriden method from the superclass
+     * @return {@code true} if the object is a normal file and exists
+     * @see java.io.File
+     */
     @Override
     public boolean isFile(){
     if (!this.isAbsolute() && null != this.searchDir) {
@@ -81,7 +95,10 @@ public abstract class FactSageFile extends File {
     return super.isFile();
     }
     }
-    
+    /** Overriden method from the superclass
+     * @return {@code true} if the object is a directory (and exists?)
+     * @see java.io.File
+     */
     @Override
     public boolean isDirectory(){
     if (!this.isAbsolute() && null != this.searchDir) {
@@ -91,7 +108,10 @@ public abstract class FactSageFile extends File {
     return super.isDirectory();
     }
     }
-    
+    /**
+     * @param name file name with extension
+     * @return file name without extension
+     */
     private String detachExtension(String name) {
         int pos = name.lastIndexOf('.');
         if (pos == -1) {
@@ -100,7 +120,10 @@ public abstract class FactSageFile extends File {
             return name.substring(0, pos);
         }
     }
-
+    
+    /** 
+     * @return file name without extension.
+     */
     public String getNameWithoutExtension() {
         return detachExtension(this.getName());
 //        String name = this.getName();
@@ -112,10 +135,16 @@ public abstract class FactSageFile extends File {
 //        }
     }
 
+    /**
+     * @return relative file path without extension
+     */
     public String getRelativePathWithoutExtension() {
         return detachExtension((this.isAbsolute()) ? this.getName() : this.getPath());
     }
 
+    /**
+     * @return file extension
+     */
     public String getExtension() {
         String name = this.getName();
         int pos = name.lastIndexOf('.');
@@ -126,11 +155,4 @@ public abstract class FactSageFile extends File {
         }
     }
 
-    public void setActive(boolean isactive) {
-        this.isactive = isactive;
-    }
-
-    public boolean isActive() {
-        return this.isactive;
-    }
 }

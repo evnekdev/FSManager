@@ -7,7 +7,7 @@ package figure;
 
 import com.fig.FigureMerger;
 import com.fig.gui.MergeFrame;
-import calc.FigureFile;
+import macro.FigureFile;
 //import java.io.File;
 import java.util.ArrayList;
 import java.util.List;

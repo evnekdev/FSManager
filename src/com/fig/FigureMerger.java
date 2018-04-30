@@ -7,8 +7,8 @@ package com.fig;
 
 //import com.fig.Substitution;
 //import com.fig.RegularExpression;
-import calc.Calculable;
-import calc.FigureFile;
+import macro.Calculable;
+import macro.FigureFile;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
