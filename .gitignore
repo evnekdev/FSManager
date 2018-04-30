@@ -1,0 +1,7 @@
+*.iss
+/build
+/custombuild
+/dist
+/javadoc
+/outfig
+/nbproject
