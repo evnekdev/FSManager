@@ -12,5 +12,20 @@ package macro;
  */
 public enum EquilibOutputType {
     // possible file formats to save to
-    XML, TAB, RES, XLS;
+    /**
+     * XML files.
+     */
+    XML, 
+    /**
+     * tabulated text output.
+     */
+    TAB, 
+    /**
+     * <i>FactSage</i> RESults files.
+     */
+    RES, 
+    /**
+     * Excel output.
+     */
+    XLS;
 }

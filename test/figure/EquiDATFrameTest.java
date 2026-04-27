@@ -5,7 +5,7 @@
  */
 package figure;
 
-import com.equi.EquiDATFrame;
+import equi.gui.EquiDATFrame;
 import javax.swing.SwingUtilities;
 
 /**

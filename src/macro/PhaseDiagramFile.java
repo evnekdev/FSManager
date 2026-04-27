@@ -18,13 +18,13 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- *
+ * The class representing a Phas*.DAT file.
  * @author evnek
  */
 public class PhaseDiagramFile extends FactSageFile implements Calculable {
 
-    public static final String OUTPUT_EXTENSION = "FIG";
-    public static final String FILE_PREFIX = "Phas";
+    private static final String OUTPUT_EXTENSION = "FIG";
+    private static final String FILE_PREFIX = "Phas";
     private boolean isactive = true;
     private final String figureOpenToken = "<FIG>";
     private final String figureCloseToken = "</FIG>";
@@ -207,7 +207,11 @@ public class PhaseDiagramFile extends FactSageFile implements Calculable {
         return true;
     }
 
-    public boolean extractFigureFile() {
+    public boolean extractFigureFile(){
+    return extractFigureFile(this.getOutputFile());
+    }
+    
+    public boolean extractFigureFile(File figure) {
         if (!(this.exists() && this.canRead() && this.canWrite())) {
             return false;
         }
@@ -231,10 +235,10 @@ public class PhaseDiagramFile extends FactSageFile implements Calculable {
             if (lines.isEmpty()) {
                 return false;
             }
-            if (null != this.getOutputFile().getParentFile()) {
-                this.getOutputFile().getParentFile().mkdirs();
+            if (null != figure.getParentFile()) {
+                figure.getParentFile().mkdirs();
             }
-            BufferedWriter writer = new BufferedWriter(new FileWriter(this.getOutputFile()));
+            BufferedWriter writer = new BufferedWriter(new FileWriter(figure));
             for (int i = 0; i < lines.size(); i++) {
                 if (i == 0) {
                     writer.write(lines.get(i));

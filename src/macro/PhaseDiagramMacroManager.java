@@ -5,6 +5,7 @@
  */
 package macro;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -73,6 +74,24 @@ public class PhaseDiagramMacroManager extends MacroManager {
         this.keepcopies = keepcopies;
     }
 
+    @Override
+    public File getDefaultFactSagePath() {
+        return DefaultValues.DEFAULT_FACTSAGE_PHASE;
+    }
+
+    @Override
+    public File getDefaultMacroFile() {
+        return DefaultValues.DEFAULT_MACRO_PHASE;
+    }
+
+    @Override
+    public File getDefaultLogFile() {
+        return DefaultValues.DEFAULT_LOG_PHASE;
+    }
+
+    
+    
+    
     /**
      * {@inheritDoc }
      */

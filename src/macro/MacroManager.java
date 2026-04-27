@@ -21,8 +21,8 @@ import java.util.List;
  */
 public abstract class MacroManager {
 
-    public static final String MACRO_EXTENSION = "mac";
-    static public final String BATCH_EXTENSION = "bat";
+//    public static final String MACRO_EXTENSION = "mac";
+//    static public final String BATCH_EXTENSION = "bat";
     private boolean hideMacro = false;
     private boolean hideWindow = false;
     private boolean createMissingDirectory = false;
@@ -62,23 +62,23 @@ public abstract class MacroManager {
         return result;
     }
     /** 
-     * @return c:\FactSage64
+     * @return 
      */
-    protected File getDefaultFactSagePath() {
-        return new File("c:\\FactSage64\\");
-    }
+    public abstract File getDefaultFactSagePath();
     /**
      * @return default macro name (depends on the subclass), by default is placed in the FactSage directory
      */
-    protected File getDefaultMacroFile() {
-        return new File(getFactSagePath(), this.getClass().getSimpleName() + "Run.mac");
-    }
+    public abstract File getDefaultMacroFile();
+//    {
+//        return new File(getFactSagePath(), this.getClass().getSimpleName() + "Run.mac");
+//    }
     /**
      * @return default log name (depends on the subclass), by default is placed in the FactSage directory
      */
-    protected File getDefaultLogFile() {
-        return new File(getFactSagePath(), this.getClass().getSimpleName() + "Run.log");
-    }
+    public abstract File getDefaultLogFile();
+//    {
+//        return new File(getFactSagePath(), this.getClass().getSimpleName() + "Run.log");
+//    }
     /** 
      * @return class implementing Calculable which are accepted in a subclass
      * @see macro.Calculable
@@ -124,7 +124,7 @@ public abstract class MacroManager {
      * @param file non-default macro file, ignored if null, extension changed if invalid
      */
     public void setMacroFile(File file) {
-        this.macroFile = (null != correctFileExtension(file, MACRO_EXTENSION)) ? correctFileExtension(file, MACRO_EXTENSION) : this.macroFile;
+        this.macroFile = (null != correctFileExtension(file, DefaultValues.MACRO_EXTENSION)) ? correctFileExtension(file, DefaultValues.MACRO_EXTENSION) : this.macroFile;
     }
     /**
      * @param useBatch true if a Windows batch file is to be generated
@@ -142,13 +142,13 @@ public abstract class MacroManager {
      * @param file non-default Windows batch file, ignored if null, extension changed if invalid
      */
     public void setBatch(File file) {
-        this.batchFile = (null != correctFileExtension(file, BATCH_EXTENSION)) ? correctFileExtension(file, BATCH_EXTENSION) : this.batchFile;
+        this.batchFile = (null != correctFileExtension(file, DefaultValues.BATCH_EXTENSION)) ? correctFileExtension(file, DefaultValues.BATCH_EXTENSION) : this.batchFile;
     }
     /**
      * @return Windows batch file, the default name is the same as macroFile (except for the file extension)
      */
     public File getBatch() {
-        File file = (null != this.batchFile) ? this.batchFile.getAbsoluteFile() : correctFileExtension(this.getMacroFile(), BATCH_EXTENSION);
+        File file = (null != this.batchFile) ? this.batchFile.getAbsoluteFile() : correctFileExtension(this.getMacroFile(), DefaultValues.BATCH_EXTENSION);
         return file.getAbsoluteFile();
     }
     /**
@@ -455,8 +455,10 @@ public abstract class MacroManager {
         command.append(this.getFactSagePath());
 //        command.append("\\EquiSage.exe ");
         command.append("\\");
-        command.append(FactSageManager.FACTSAGE_EXE);
-        command.append(" " + getCommandPart() + " ");
+        command.append(DefaultValues.FACTSAGE_EXE);
+        command.append(" ");
+        command.append(getCommandPart());
+        command.append(" ");
         command.append(this.getMacroFile());
         return command.toString();
     }

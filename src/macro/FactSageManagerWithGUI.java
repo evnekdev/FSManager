@@ -5,10 +5,10 @@
  */
 package macro;
 
-import com.equi.EquiDATFrame;
-import com.fig.gui.FigureMergerWithGUI;
-import com.fig.gui.MergeFrame;
-import com.phase.PhaseDATFrame;
+import equi.gui.EquiDATFrame;
+import fig.gui.FigureMergerWithGUI;
+import fig.gui.MergeFrame;
+import phase.gui.PhaseDATFrame;
 
 /**
  *

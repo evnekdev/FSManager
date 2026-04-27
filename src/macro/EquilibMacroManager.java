@@ -8,7 +8,7 @@ package macro;
 import java.io.File;
 
 /**
- * Performs Equilib macro calculations with possibility of output in four different formats: xls, xml, tab and res.
+ * Performs <i>Equilib</i> macro calculations with possibility of output in four different formats: xls, xml, tab and res.
  * @see macro.EquilibOutputType
  * @author evnek
  * @since 1.1
@@ -57,7 +57,7 @@ public class EquilibMacroManager extends MacroManager {
      * @deprecated 
      */
     public File getDefaultExcelOutputFile() {
-        return new File("Equilib.xls");
+        return DefaultValues.DEFAULT_EXCEL_OUTPUT_FILE;
     }
     /**
      * @return Excel output file which will be forced upon all {@link EquilibFile}, if null, each {@link EquilibFile} will have its own output file
@@ -96,4 +96,21 @@ public class EquilibMacroManager extends MacroManager {
 //        }
         this.excelOutputFile = file;
     }
+
+    @Override
+    public File getDefaultFactSagePath() {
+        return DefaultValues.DEFAULT_FACTSAGE_EQUI;
+    }
+
+    @Override
+    public File getDefaultMacroFile() {
+        return DefaultValues.DEFAULT_MACRO_EQUI;
+    }
+
+    @Override
+    public File getDefaultLogFile() {
+        return DefaultValues.DEFAULT_LOG_EQUI;
+    }
+    
+    
 }

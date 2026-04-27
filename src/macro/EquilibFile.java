@@ -9,23 +9,18 @@ import java.io.File;
 import java.net.URI;
 
 /**
+ * The class representing an Equi*.DAT file.
  *
  * @author evnek
  */
 public class EquilibFile extends FactSageFile implements Calculable {
 
-//    public static final String EXCEL_OUTPUT_NAME = "_OUTPUT.xls";
-    public static final File EXCEL_OUTPUT_FILE = new File("Equilib.xls");
-    public static final EquilibOutputType DEFAULT_OUTPUT_TYPE = EquilibOutputType.XLS;
-    public static final String FILE_PREFIX = "Equi";
+    private static final String FILE_PREFIX = "Equi";
     private boolean isactive = true;
-    private EquilibOutputType outputType = EquilibFile.DEFAULT_OUTPUT_TYPE;
-//    private String excelOutputName = EquilibFile.EXCEL_OUTPUT_NAME;
-    private File excelOutputFile = EquilibFile.EXCEL_OUTPUT_FILE;
+    private EquilibOutputType outputType = null;
+    private File excelOutputFile = null;
     private File outputDir = null;
 
-
-    
     public EquilibFile(String pathname) {
         super(pathname);
     }
@@ -39,9 +34,13 @@ public class EquilibFile extends FactSageFile implements Calculable {
     }
 
     /**
-     * sets the Excel file to which the result will be written if the output type is chosen to be XLS, ignored for other output types.
-     * Output will be written to a sheet with the same short name as the Equi*.DAT file (without .DAT)
-     * @param excelOutputFile ignored if null or doesn't have .xls or .xlsx extension
+     * sets the Excel file to which the result will be written if the output
+     * type is chosen to be XLS, ignored for other output types. Output will be
+     * written to a sheet with the same short name as the Equi*.DAT file
+     * (without .DAT)
+     *
+     * @param excelOutputFile ignored if null or doesn't have .xls or .xlsx
+     * extension
      * @see EquilibOutputType
      */
     public void setExcelOutputFile(File excelOutputFile) {
@@ -53,9 +52,12 @@ public class EquilibFile extends FactSageFile implements Calculable {
         name = name.toLowerCase();
         if (name.endsWith(".xls") || name.endsWith(".xlsx")) {
             this.excelOutputFile = excelOutputFile;
+        } else {
+            throw new RuntimeException(excelOutputFile + " is not a valid Excel file name.");
         }
 
     }
+
     /**
      * @param type defines the type of output data, ignored if null
      * @see EquilibOutputType
@@ -68,11 +70,16 @@ public class EquilibFile extends FactSageFile implements Calculable {
 
     /**
      * The default value is XLS
+     *
      * @return defines the type of output data
      * @see EquilibOutputType
      */
     public EquilibOutputType getOutputType() {
-        return this.outputType;
+        return (this.outputType == null) ? getDefaultOutputType() : this.outputType;
+    }
+
+    public EquilibOutputType getDefaultOutputType() {
+        return DefaultValues.DEFAULT_EQUILIB_OUTPUT_TYPE;
     }
 
     /**
@@ -84,8 +91,7 @@ public class EquilibFile extends FactSageFile implements Calculable {
         String name = this.getNameWithoutExtension();
 //        System.out.println("isValid(): exists() " + this.exists());
 //        System.out.println("isValid(): isFile() " + this.isFile());
-        return this.exists() && name.startsWith(EquilibFile.FILE_PREFIX)
-                && ("DAT".equals(extension) || "dat".equals(extension) || "Dat".equals(extension));
+        return this.exists() && EquilibFile.isValidName(this.getName());
     }
 
     /**
@@ -138,14 +144,20 @@ public class EquilibFile extends FactSageFile implements Calculable {
     }
 
     /**
-     * @param file defines the directory to which the output files will be written
+     * @param file defines the directory to which the output files will be
+     * written, can be null.
      */
     @Override
     public void setOutputDir(File file) {
 //        if (null == file) {
 //            return;
 //        }
-        file = ((null != file) && file.isFile()) ? file.getParentFile() : file;
+//        if ((null != file) && file.isFile()) {
+//            throw new RuntimeException(file + " is not a directory");
+//        }
+//        file = ((null != file) && file.isFile()) ? file.getParentFile() : file;
+/*There is no way for the system to tell you if a String represent a file or directory, if it does not exist in the file system*/
+/*Therefore, no checks*/
         this.outputDir = file;
 //    String fullName = file.getPath();
 //    int index = fullName.lastIndexOf('.');
@@ -155,7 +167,8 @@ public class EquilibFile extends FactSageFile implements Calculable {
     }
 
     /**
-     * @return defines the directory to which the output files will be written, can be null
+     * @return defines the directory to which the output files will be written,
+     * can be null
      */
     @Override
     public File getOutputDir() {
@@ -163,33 +176,51 @@ public class EquilibFile extends FactSageFile implements Calculable {
     }
 
     /**
+     * If the value was not set ({@link #setExcelOutputFile(java.io.File) }),
+     * the returned value is the same as for {@link #getDefaultExcelOutputFile()
+     * }.
+     *
+     * @return custom Excel file for output.
+     */
+    public File getExcelOutputFile() {
+        return (this.excelOutputFile == null) ? getDefaultExcelOutputFile() : this.excelOutputFile;
+    }
+
+    /**
+     * @return default Excel file for output.
+     */
+    public File getDefaultExcelOutputFile() {
+        return DefaultValues.DEFAULT_EXCEL_OUTPUT_FILE;
+    }
+
+    /**
      * @return the name of the output file (depends on the output type)
-     * @see #getOutputType() 
+     * @see #getOutputType()
      * @see EquilibOutputType
      */
     @Override
     public File getOutputFile() {
-        if (null == this.outputDir && this.outputType.equals(EquilibOutputType.XLS)) {
-            if (this.excelOutputFile.isAbsolute()) {
-                return this.excelOutputFile;
+        if (null == this.getOutputDir() && this.getOutputType().equals(EquilibOutputType.XLS)) {
+//            if (this.getExcelOutputFile().isAbsolute()) {
+            return this.getExcelOutputFile();
+//            } else {
+//                // changed from the previous version
+////                return new File(this.getParentFile().getAbsoluteFile(), this.excelOutputFile.getPath());
+//                return new File(this.getAbsoluteFile().getParentFile(), this.getExcelOutputFile().getPath());
+//            }
+        }
+        if (null != this.getOutputDir() && this.getOutputType().equals(EquilibOutputType.XLS)) {
+            if (this.getExcelOutputFile().isAbsolute()) {
+                return this.getExcelOutputFile();
             } else {
-                // changed from the previous version
-//                return new File(this.getParentFile().getAbsoluteFile(), this.excelOutputFile.getPath());
-                return new File(this.getAbsoluteFile().getParentFile(), this.excelOutputFile.getPath());
+                return new File(this.getOutputDir().getAbsoluteFile(), this.getExcelOutputFile().getPath());
             }
         }
-        if (null != this.outputDir && this.outputType.equals(EquilibOutputType.XLS)) {
-            if (this.excelOutputFile.isAbsolute()) {
-                return this.excelOutputFile;
-            } else {
-                return new File(this.outputDir.getAbsoluteFile(), this.excelOutputFile.getPath());
-            }
-        }
-        if (null == this.outputDir && !this.outputType.equals(EquilibOutputType.XLS)) {
+        if (null == this.getOutputDir() && !this.getOutputType().equals(EquilibOutputType.XLS)) {
             return new File(this.getParentFile(), (this.getRelativePathWithoutExtension() + '.' + this.getOutputType()));
         }
-        if (null != this.outputDir && !this.outputType.equals(EquilibOutputType.XLS)) {
-            return new File(this.outputDir.getAbsoluteFile(), (this.getRelativePathWithoutExtension() + '.' + this.getOutputType()));
+        if (null != this.getOutputDir() && !this.getOutputType().equals(EquilibOutputType.XLS)) {
+            return new File(this.getOutputDir().getAbsoluteFile(), (this.getRelativePathWithoutExtension() + '.' + this.getOutputType()));
         }
         return new File("");
     }
@@ -244,6 +275,5 @@ public class EquilibFile extends FactSageFile implements Calculable {
         final EquilibFile other = (EquilibFile) obj;
         return (this.isActive() == other.isActive()) && super.equals(other);
     }
-    
-    
+
 }

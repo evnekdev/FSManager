@@ -5,10 +5,10 @@
  */
 package figure;
 
-import com.fig.gui.CustomListCellRenderer;
-import com.fig.RegularExpression;
-import com.fig.Substitution;
-import com.fig.gui.CustomListCellEditor;
+import fig.gui.CustomListCellRenderer;
+import fig.RegularExpression;
+import fig.Substitution;
+import fig.gui.CustomListCellEditor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.util.ArrayList;

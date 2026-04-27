@@ -5,6 +5,8 @@
  */
 package com;
 
+import cli.InputManager;
+
 /**
  *
  * @author evnek

@@ -5,7 +5,7 @@
  */
 package figure;
 
-import com.phase.PhaseDATFrame;
+import phase.gui.PhaseDATFrame;
 import javax.swing.SwingUtilities;
 
 /**

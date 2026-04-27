@@ -5,7 +5,7 @@
  */
 package btn;
 
-import com.fig.gui.SortButton;
+import fig.gui.SortButton;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import javax.swing.AbstractButton;

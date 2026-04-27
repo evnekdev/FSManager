@@ -10,7 +10,7 @@ import macro.EquilibFile;
 import macro.EquilibOutputType;
 import macro.FigureFile;
 import macro.PhaseDiagramFile;
-import com.fig.FigureMerger;
+import fig.FigureMerger;
 import java.io.File;
 import java.io.FileNotFoundException;
 //import java.io.FileNotFoundException;
@@ -26,20 +26,20 @@ import java.util.List;
  */
 public class FactSageManager {
 
-    static public final File DEFAULT_EXCEL_OUTPUT_FILE = new File("Equilib.xls");
-    static public final File DEFAULT_FACTSAGE_PATH_EQUI = new File("c:\\FactSage64\\");
-    static public final File DEFAULT_FACTSAGE_PATH_PHASE = new File("c:\\FactSage64\\");
-    static public final File DEFAULT_FACTSAGE_PATH_FIGURE = new File("c:\\FactSage64\\");
-    static public final String DEFAULT_MACRO_EQUI_NAME = "FSManagerEquiRun.mac";
-    static public final String DEFAULT_MACRO_PHASE_NAME = "FSManagerPhaseRun.mac";
-    static public final String DEFAULT_MACRO_FIGURE_NAME = "FSManagerFigureRun.mac";
-    static public final EquilibOutputType DEFAULT_EQUILIB_OUTPUT_TYPE = EquilibOutputType.XLS;
-    static public final String MACRO_EXTENSION = "mac";
-    static public final String BATCH_EXTENSION = "bat";
-    static public final String FACTSAGE_EXE = "EquiSage.exe";
-    static public final String DEFAULT_EQUI_LOG = "EquiNames.txt";
-    static public final String DEFAULT_PHASE_LOG = "PhaseNames.txt";
-    static public final String DEFAULT_FIGURE_LOG = "FigureNames.txt";
+//    static public final File DEFAULT_EXCEL_OUTPUT_FILE = new File("Equilib.xls");
+//    static public final File DEFAULT_FACTSAGE_EQUI = new File("c:\\FactSage64\\");
+//    static public final File DEFAULT_FACTSAGE_PHASE = new File("c:\\FactSage64\\");
+//    static public final File DEFAULT_FACTSAGE_FIGURE = new File("c:\\FactSage64\\");
+//    static public final String DEFAULT_MACRO_EQUI = "FSManagerEquiRun.mac";
+//    static public final String DEFAULT_MACRO_PHASE = "FSManagerPhaseRun.mac";
+//    static public final String DEFAULT_MACRO_FIGURE = "FSManagerFigureRun.mac";
+//    static public final EquilibOutputType DEFAULT_EQUILIB_OUTPUT_TYPE = EquilibOutputType.XLS;
+//    static public final String MACRO_EXTENSION = "mac";
+//    static public final String BATCH_EXTENSION = "bat";
+//    static public final String FACTSAGE_EXE = "EquiSage.exe";
+//    static public final String DEFAULT_LOG_EQUI = "EquiNames.txt";
+//    static public final String DEFAULT_LOG_PHASE = "PhaseNames.txt";
+//    static public final String DEFAULT_LOG_FIGURE = "FigureNames.txt";
 
     protected boolean hideMacro = false;
     protected boolean hideWindow = false;
@@ -81,17 +81,17 @@ public class FactSageManager {
     protected final List<File> listSubsFiles;
 
     public FactSageManager() {
-        this.excelOutputFile = FactSageManager.DEFAULT_EXCEL_OUTPUT_FILE;
-        this.equiFactSagePath = FactSageManager.DEFAULT_FACTSAGE_PATH_EQUI;
-        this.phaseFactSagePath = FactSageManager.DEFAULT_FACTSAGE_PATH_PHASE;
-        this.figureFactSagePath = FactSageManager.DEFAULT_FACTSAGE_PATH_FIGURE;
+        this.excelOutputFile = DefaultValues.DEFAULT_EXCEL_OUTPUT_FILE;
+        this.equiFactSagePath = DefaultValues.DEFAULT_FACTSAGE_EQUI;
+        this.phaseFactSagePath = DefaultValues.DEFAULT_FACTSAGE_PHASE;
+        this.figureFactSagePath = DefaultValues.DEFAULT_FACTSAGE_FIGURE;
 // changed from the previous, if no output type set, the type, supplied with Equilib files will be used
 //        this.equiOutputType = FactSageManager.DEFAULT_EQUILIB_OUTPUT_TYPE;
         this.equiOutputType = null;
 
-//        this.equiMacroFile = new File(FactSageManager.DEFAULT_MACRO_EQUI_NAME);
-//        this.phaseMacroFile = new File(FactSageManager.DEFAULT_MACRO_PHASE_NAME);
-//        this.figureMacroFile = new File(FactSageManager.DEFAULT_MACRO_FIGURE_NAME);
+//        this.equiMacroFile = new File(FactSageManager.DEFAULT_MACRO_EQUI);
+//        this.phaseMacroFile = new File(FactSageManager.DEFAULT_MACRO_PHASE);
+//        this.figureMacroFile = new File(FactSageManager.DEFAULT_MACRO_FIGURE);
         this.equiBatchFile = null;
         this.phaseBatchFile = null;
         this.figureBatchFile = null;
@@ -159,7 +159,7 @@ public class FactSageManager {
 // common +
     private boolean checkFactSagePath(File file) {
         // an absolute directory is required in order to assure it does not depend on the starting directory of the program
-        boolean result = (null != file) && (file.isDirectory()) && file.exists() && file.isAbsolute() && new File(file, FactSageManager.FACTSAGE_EXE).exists();
+        boolean result = (null != file) && (file.isDirectory()) && file.exists() && file.isAbsolute() && new File(file, DefaultValues.FACTSAGE_EXE).exists();
         if (!result && (null != file)) {
             System.err.println(file.getAbsolutePath() + " is not a valid FactSage path. The default path " + this.getEquiFactSagePath().getAbsolutePath() + " will be used instead");
         }
@@ -196,18 +196,18 @@ public class FactSageManager {
     }
 // Equilib -> common +
     public File getEquiMacroFile() {
-//        return new File(this.getEquiFactSagePath().getAbsolutePath() + '\\' + FactSageManager.DEFAULT_MACRO_EQUI_NAME);
-        return (null == this.equiMacroFile) ? new File(this.getEquiFactSagePath() + "\\" + FactSageManager.DEFAULT_MACRO_EQUI_NAME) : this.equiMacroFile.getAbsoluteFile();
+//        return new File(this.getEquiFactSagePath().getAbsolutePath() + '\\' + FactSageManager.DEFAULT_MACRO_EQUI);
+        return (null == this.equiMacroFile) ? new File(this.getEquiFactSagePath() + "\\" + DefaultValues.DEFAULT_MACRO_EQUI) : this.equiMacroFile.getAbsoluteFile();
     }
 // Phase -> common +
     public File getPhaseMacroFile() {
-//        return new File(this.getPhaseFactSagePath().getAbsolutePath() + '\\' + FactSageManager.DEFAULT_MACRO_PHASE_NAME);
-        return (null == this.phaseMacroFile) ? new File(this.getPhaseFactSagePath() + "\\" + FactSageManager.DEFAULT_MACRO_PHASE_NAME) : this.phaseMacroFile.getAbsoluteFile();
+//        return new File(this.getPhaseFactSagePath().getAbsolutePath() + '\\' + FactSageManager.DEFAULT_MACRO_PHASE);
+        return (null == this.phaseMacroFile) ? new File(this.getPhaseFactSagePath() + "\\" + DefaultValues.DEFAULT_MACRO_PHASE) : this.phaseMacroFile.getAbsoluteFile();
     }
 // Figure -> common +
     public File getFigureMacroFile() {
-//        return new File(this.getFigureFactSagePath().getAbsolutePath() + '\\' + FactSageManager.DEFAULT_MACRO_FIGURE_NAME);
-        return (null == this.figureMacroFile) ? new File(this.getFigureFactSagePath() + "\\" + FactSageManager.DEFAULT_MACRO_FIGURE_NAME) : this.figureMacroFile.getAbsoluteFile();
+//        return new File(this.getFigureFactSagePath().getAbsolutePath() + '\\' + FactSageManager.DEFAULT_MACRO_FIGURE);
+        return (null == this.figureMacroFile) ? new File(this.getFigureFactSagePath() + "\\" + DefaultValues.DEFAULT_MACRO_FIGURE) : this.figureMacroFile.getAbsoluteFile();
     }
 // common +
     private File correctFileExtension(File file, String extension) {
@@ -223,15 +223,15 @@ public class FactSageManager {
     }
 // Equilib -> common +
     public void setEquiMacroFile(File file) {
-        this.equiMacroFile = (null != correctFileExtension(file, MACRO_EXTENSION)) ? correctFileExtension(file, MACRO_EXTENSION) : this.equiMacroFile;
+        this.equiMacroFile = (null != correctFileExtension(file, DefaultValues.MACRO_EXTENSION)) ? correctFileExtension(file, DefaultValues.MACRO_EXTENSION) : this.equiMacroFile;
     }
 // Phase -> common +
     public void setPhaseMacroFile(File file) {
-        this.phaseMacroFile = (null != correctFileExtension(file, MACRO_EXTENSION)) ? correctFileExtension(file, MACRO_EXTENSION) : this.phaseMacroFile;
+        this.phaseMacroFile = (null != correctFileExtension(file, DefaultValues.MACRO_EXTENSION)) ? correctFileExtension(file, DefaultValues.MACRO_EXTENSION) : this.phaseMacroFile;
     }
 // Figure -> common +
     public void setFigureMacroFile(File file) {
-        this.figureMacroFile = (null != correctFileExtension(file, MACRO_EXTENSION)) ? correctFileExtension(file, MACRO_EXTENSION) : this.figureMacroFile;
+        this.figureMacroFile = (null != correctFileExtension(file, DefaultValues.MACRO_EXTENSION)) ? correctFileExtension(file, DefaultValues.MACRO_EXTENSION) : this.figureMacroFile;
     }
 // Equi -> common +
     public void setUseEquiBatch(boolean useEquiBatch) {
@@ -259,29 +259,29 @@ public class FactSageManager {
     }
 // Equilib -> common +
     public void setEquiBatch(File file) {
-        this.equiBatchFile = (null != correctFileExtension(file, BATCH_EXTENSION)) ? correctFileExtension(file, BATCH_EXTENSION) : this.equiBatchFile;
+        this.equiBatchFile = (null != correctFileExtension(file, DefaultValues.BATCH_EXTENSION)) ? correctFileExtension(file, DefaultValues.BATCH_EXTENSION) : this.equiBatchFile;
     }
 // Phase -> common +
     public void setPhaseBatch(File file) {
-        this.phaseBatchFile = (null != correctFileExtension(file, BATCH_EXTENSION)) ? correctFileExtension(file, BATCH_EXTENSION) : this.phaseBatchFile;
+        this.phaseBatchFile = (null != correctFileExtension(file, DefaultValues.BATCH_EXTENSION)) ? correctFileExtension(file, DefaultValues.BATCH_EXTENSION) : this.phaseBatchFile;
     }
 // Figure -> common +
     public void setFigureBatch(File file) {
-        this.figureBatchFile = (null != correctFileExtension(file, BATCH_EXTENSION)) ? correctFileExtension(file, BATCH_EXTENSION) : this.figureBatchFile;
+        this.figureBatchFile = (null != correctFileExtension(file, DefaultValues.BATCH_EXTENSION)) ? correctFileExtension(file, DefaultValues.BATCH_EXTENSION) : this.figureBatchFile;
     }
 // Equilib -> common +
     public File getEquiBatch() {
-        File file = (null != this.equiBatchFile) ? this.equiBatchFile.getAbsoluteFile() : correctFileExtension(this.getEquiMacroFile(), BATCH_EXTENSION);
+        File file = (null != this.equiBatchFile) ? this.equiBatchFile.getAbsoluteFile() : correctFileExtension(this.getEquiMacroFile(), DefaultValues.BATCH_EXTENSION);
         return file.getAbsoluteFile();
     }
 // Phase -> common +
     public File getPhaseBatch() {
-        File file = (null != this.phaseBatchFile) ? this.phaseBatchFile.getAbsoluteFile() : correctFileExtension(this.getPhaseMacroFile(), BATCH_EXTENSION);
+        File file = (null != this.phaseBatchFile) ? this.phaseBatchFile.getAbsoluteFile() : correctFileExtension(this.getPhaseMacroFile(), DefaultValues.BATCH_EXTENSION);
         return file.getAbsoluteFile();
     }
 // Figure -> common +
     public File getFigureBatch() {
-        File file = (null != this.figureBatchFile) ? this.figureBatchFile.getAbsoluteFile() : correctFileExtension(this.getFigureMacroFile(), BATCH_EXTENSION);
+        File file = (null != this.figureBatchFile) ? this.figureBatchFile.getAbsoluteFile() : correctFileExtension(this.getFigureMacroFile(), DefaultValues.BATCH_EXTENSION);
         return file.getAbsoluteFile();
     }
 // Equilib -> common +
@@ -343,28 +343,28 @@ public class FactSageManager {
     }
 // Equilib -> common +
     public File getEquiLogFile() {
-        return (equiLogFile == null) ? new File(FactSageManager.DEFAULT_EQUI_LOG) : equiLogFile;
+        return (equiLogFile == null) ? DefaultValues.DEFAULT_LOG_EQUI : equiLogFile;
     }
 // Equilib -> common +
     public void setEquiLogFile(File equiLogFile) {
 //        System.out.println(equiLogFile.getAbsolutePath() + " is a dir " + equiLogFile.isDirectory());
-        this.equiLogFile = (null == equiLogFile || !equiLogFile.isDirectory()) ? equiLogFile : new File(equiLogFile, FactSageManager.DEFAULT_EQUI_LOG);
+        this.equiLogFile = (null == equiLogFile || !equiLogFile.isDirectory()) ? equiLogFile : new File(equiLogFile, DefaultValues.DEFAULT_LOG_EQUI.getName());
     }
 // Phase -> common +
     public File getPhaseLogFile() {
-        return (phaseLogFile == null) ? new File(FactSageManager.DEFAULT_PHASE_LOG) : phaseLogFile;
+        return (phaseLogFile == null) ? DefaultValues.DEFAULT_LOG_PHASE : phaseLogFile;
     }
 // Phase -> common +
     public void setPhaseLogFile(File phaseLogFile) {
-        this.phaseLogFile = (null == phaseLogFile || !phaseLogFile.isDirectory()) ? phaseLogFile : new File(phaseLogFile, FactSageManager.DEFAULT_PHASE_LOG);
+        this.phaseLogFile = (null == phaseLogFile || !phaseLogFile.isDirectory()) ? phaseLogFile : new File(phaseLogFile, DefaultValues.DEFAULT_LOG_PHASE.getName());
     }
 // Figure -> common +
     public File getFigureLogFile() {
-        return (figureLogFile == null) ? new File(FactSageManager.DEFAULT_FIGURE_LOG) : figureLogFile;
+        return (figureLogFile == null) ? DefaultValues.DEFAULT_LOG_FIGURE : figureLogFile;
     }
 // Figure -> common +
     public void setFigureLogFile(File figureLogFile) {
-        this.figureLogFile = (null == figureLogFile || !figureLogFile.isDirectory()) ? figureLogFile : new File(figureLogFile, FactSageManager.DEFAULT_FIGURE_LOG);
+        this.figureLogFile = (null == figureLogFile || !figureLogFile.isDirectory()) ? figureLogFile : new File(figureLogFile, DefaultValues.DEFAULT_LOG_FIGURE.getName());
     }
 
 //    public void performCalculation(Calculable[] files) {
@@ -692,7 +692,7 @@ public class FactSageManager {
         command.append(this.getFigureFactSagePath());
 //        command.append("\\EquiSage.exe ");
         command.append("\\");
-        command.append(FactSageManager.FACTSAGE_EXE);
+        command.append(DefaultValues.FACTSAGE_EXE);
         command.append(" /PHASEDIAGRAM /MACRO ");
         command.append(this.getFigureMacroFile());
         if (this.isUseFigureBatch()) {
@@ -711,7 +711,7 @@ public class FactSageManager {
         command.append(this.getPhaseFactSagePath());
 //        command.append("\\EquiSage.exe ");
         command.append("\\");
-        command.append(FactSageManager.FACTSAGE_EXE);
+        command.append(DefaultValues.FACTSAGE_EXE);
         command.append(" /PHASEDIAGRAM /MACRO ");
         command.append(this.getPhaseMacroFile());
         if (this.isUsePhaseBatch()) {
@@ -730,7 +730,7 @@ public class FactSageManager {
         command.append(this.getEquiFactSagePath());
 //        command.append("\\EquiSage.exe ");
         command.append("\\");
-        command.append(FactSageManager.FACTSAGE_EXE);
+        command.append(DefaultValues.FACTSAGE_EXE);
         command.append(" /EQUILIB /MACRO ");
         command.append(this.getEquiMacroFile());
         if (this.isUseEquiBatch()) {
